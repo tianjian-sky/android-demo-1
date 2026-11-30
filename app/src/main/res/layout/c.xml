@@ -7,7 +7,7 @@
         android:id="@+id/textViewc"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="frag c" />
+        android:text="frag 2" />
     <WebView
         android:layout_width="100pt"
         android:layout_height="100pt" />

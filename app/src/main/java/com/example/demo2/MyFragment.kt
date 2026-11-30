@@ -6,7 +6,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.example.demo2.databinding.ABinding
 import com.example.demo2.databinding.BBinding
 
 // Dependency 'androidx.fragment:fragment-compose:1.9.1' requires libraries and applications that
@@ -19,7 +18,7 @@ class MyFragment : Fragment() {
     private val binding get() = _binding!!
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.d("fragment", "fragment onCreate")
+        Log.d("fragment", "fragment 1 onCreate")
     }
 
     override fun onCreateView(
