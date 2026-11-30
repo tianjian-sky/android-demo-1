@@ -1,6 +1,10 @@
 <resources>
     <string name="app_name">demo2</string>
-    <string name="button1Id">Button 1</string>
+    <string name="button1Text">add view fragment</string>
+    <string name="button2Text">pop stack fragment</string>
+    <string name="button3Text">replace fragment</string>
+    <string name="button4Text">save backstate</string>
+    <string name="button5Text">restore backstate</string>
     <string name="image1Desc">sample image</string>
     <string name="radiobutton1Text">RadioButton</string>
     <string name="radiobutton2Text">RadioButton</string>
