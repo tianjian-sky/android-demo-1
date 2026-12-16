@@ -33,10 +33,15 @@ android {
             }
         }
     }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
+        compileOptions {
+            // 开启后，你可以在低版本 Android（API 21+） 上使用原本只有高版本才有的 Java 8+ / Java 11 标准库 API，
+            // Android 平台的 Java 标准库版本落后于 JDK：
+            // java.time.*（LocalDateTime、ZonedDateTime、Instant、DateTimeFormatter…）从 API 26（Android 8.0） 才原生提供。
+            // 如果 minSdk < 26 直接调用 java.time，运行时在低版本设备上会 NoClassDefFoundError 崩溃
+            isCoreLibraryDesugaringEnabled = true
+            sourceCompatibility = JavaVersion.VERSION_11
+            targetCompatibility = JavaVersion.VERSION_11
+        }
     buildFeatures {
         compose = true
         viewBinding = true // 开启视图绑定,为每个 XML 布局文件自动生成一个绑定类
@@ -51,6 +56,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    // implementation(libs.androidx.legacy.support.v4)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
@@ -79,5 +85,7 @@ dependencies {
     // BottomNavigationView 需要引入material
     implementation(libs.material)
 
+    // 开了脱糖开关，就必须在 dependencies 块里提供脱糖库，否则无法完成脱糖
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
 
 }

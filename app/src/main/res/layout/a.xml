@@ -63,7 +63,7 @@
                 <RadioGroup
                     android:id="@+id/radioGroup1"
                     android:layout_width="match_parent"
-                    android:layout_height="100dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:layoutDirection="ltr">
                     <LinearLayout
@@ -75,26 +75,26 @@
                         <RadioButton
                             android:id="@+id/radioButton1"
                             android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/radiobutton1Text" />
 
                         <RadioButton
                             android:id="@+id/radioButton2"
                             android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/radiobutton2Text" />
 
                         <RadioButton
                             android:id="@+id/radioButton3"
                             android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
+                            android:layout_height="wrap_content"
                             android:text="@string/radiobutton3Text" />
                     </LinearLayout>
                 </RadioGroup>
                 <com.google.android.flexbox.FlexboxLayout
                     android:id="@+id/flexbox1"
                     android:layout_width="match_parent"
-                    android:layout_height="300dp"
+                    android:layout_height="wrap_content"
                     app:flexDirection="row"
                     app:flexWrap="wrap">
 
@@ -120,21 +120,19 @@
                         app:layout_flexGrow="1" />
 
                 </com.google.android.flexbox.FlexboxLayout>
+                <androidx.core.widget.NestedScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp"
+                    android:background="#C8C8C8"
+                    android:visibility="visible">
+                    <LinearLayout
+                        android:id="@+id/fragment_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_border"
+                        android:orientation="vertical" />
+                </androidx.core.widget.NestedScrollView>
             </LinearLayout>
-        </ScrollView>
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="200dp"
-            android:background="#C8C8C8"
-            android:visibility="visible">
-
-            <LinearLayout
-                android:id="@+id/fragment_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_border"
-                android:orientation="vertical" />
         </ScrollView>
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/nav1"

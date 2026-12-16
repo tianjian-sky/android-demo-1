@@ -23,5 +23,6 @@
             </intent-filter>
         </activity>
     </application>
-
+    <!--webview 需要此权限-->
+    <uses-permission android:name="android.permission.INTERNET"/>
 </manifest>

@@ -1,15 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal">
+    android:orientation="vertical">
     <TextView
         android:id="@+id/textViewc"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="frag 2" />
+    <TextView
+        android:id="@+id/createdAtLabel2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="created at:" />
+    <TextView
+        android:id="@+id/recreatedAtLabel2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="re-created at:" />
+    <!--针对单个组件级别样式 -->
+    <!--应用样式属性?[<package_name>:][<resource_type>/]<resource_name> -->
+    <EditText
+        android:id="@+id/good_deed_edit_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:textColor="?android:textColorSecondary"
+        style="@style/EditText1Red"
+        android:background="@drawable/selector_edittext"/>
     <WebView
-        android:layout_width="100pt"
+        android:id="@+id/webview2"
+        android:layout_width="match_parent"
         android:layout_height="100pt" />
     <Switch
         android:layout_width="100pt"

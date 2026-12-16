@@ -1,15 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal">
+    android:orientation="vertical"
+    >
     <TextView
         android:id="@+id/textViewc"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="frag 3" />
+    <TextView
+        android:id="@+id/createdAtLabel3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="created at:" />
+    <TextView
+        android:id="@+id/recreatedAtLabel3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="re-created at:" />
+    <EditText
+        android:id="@+id/good_deed_edit_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="text"
+        android:textColor="?myTextColor"
+        android:background="@drawable/selector_edittext"/>
     <WebView
-        android:layout_width="100pt"
+        android:id="@+id/webview3"
+        android:layout_width="match_parent"
         android:layout_height="100pt" />
     <Switch
         android:layout_width="100pt"

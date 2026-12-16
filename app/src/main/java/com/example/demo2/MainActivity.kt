@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.util.Log
 import android.view.MenuItem
 import android.view.View
-import androidx.activity.ComponentActivity
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -12,9 +11,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.fragment.app.FragmentActivity
 import com.example.demo2.databinding.ABinding
 import com.example.demo2.ui.theme.Demo2Theme
-import com.example.demo2.MyFragment
-import com.example.demo2.MyFragment2
-import com.example.demo2.MyFragment3
 import com.google.android.material.navigation.NavigationBarView
 import com.google.android.material.bottomnavigation.BottomNavigationView
 
@@ -24,13 +20,22 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 // fragment-ktx，已经被合并入androidx.fragment:fragment
 import androidx.fragment.app.commit
 
+
 //class MainActivity : ComponentActivity() {
 // 为了使用Fragment，需要FragmentManager，需要FragmentActivity
+
+class ActivityNonConfig(index1: Int, function: () -> Unit) {
+    var index = index1
+}
 class MainActivity : FragmentActivity() {
     private lateinit var binding: ABinding
+    private var index: Int = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         var fm = supportFragmentManager
-        var index = 0
+        // ?= 安全初始化 一行代码解决必须初始化由可能为空的情况
+        // 安全强制转型，解决强制转型失败后抛异常的情况
+        var nonConfig: ActivityNonConfig ?= lastCustomNonConfigurationInstance as ActivityNonConfig?
+        Log.d("APP CREATE", "savedInstanceState:" + (savedInstanceState != null).toString() + " nonConfig:" + (nonConfig != null).toString())
         super.onCreate(savedInstanceState)
         // SystemBarStyle 电量，wifi导航栏背景色
 //        enableEdgeToEdge(SystemBarStyle.light(Color0.parseColor("#ff0000"), Color0.parseColor("#ffff00")))
@@ -63,8 +68,6 @@ class MainActivity : FragmentActivity() {
         var selectMenuName = selectMenu.title
 
         Log.d("TEST", "当前的menu:" + "id:" + navId + ";menuId:" + selectMenuId + ";name:" + selectMenuName)
-
-        fm.saveBackStack(selectMenuId.toString())
         /**
          * kotlin lambda
          * kotlin object expressions
@@ -106,10 +109,12 @@ class MainActivity : FragmentActivity() {
             fm.commit {
                 setReorderingAllowed(true)
                 replace(R.id.fragment_container, frag)
+                addToBackStack(selectMenuId.toString())
             }
             index++
         }
 //        val button = findViewById<Button>(R.id.btn_click)
+
         buttonSaveBackstate.setOnClickListener {
             Log.d("TEST", "buttonSaveBackstate clicked")
             fm.saveBackStack(selectMenuId.toString())
@@ -129,6 +134,23 @@ class MainActivity : FragmentActivity() {
                 return true
             }
         })
+        if (nonConfig != null) {
+            Log.d("APP", "last non config:" + nonConfig.toString())
+            if (nonConfig.index != null) {
+                index = nonConfig.index
+            }
+        }
+        if (savedInstanceState == null) {
+            index = 0
+            /**
+             *
+             * saveBackStack
+             * 类似于popBackStack，只不过back stack that is saved by this method can later be restored with its state in tact.
+             * 所以当config change后，如果再次调用会导致被添加的fragment隐藏
+             *
+             */
+            fm.saveBackStack(selectMenuId.toString())
+
 //        navView.setOnItemSelectedListener{item->
 //            fm.saveBackStack(selectMenuId.toString())
 //            selectMenu = navMenu.findItem(item.itemId)
@@ -138,7 +160,30 @@ class MainActivity : FragmentActivity() {
 //            Log.d("TEST", "当前的menu:" + "id:" + navId + ";menuId:" + selectMenuId + ";name:" + selectMenuName)
 //            true
 //        }
+        } else {
+            /**
+             * config change 后 重新创建，变量态被清空
+             * 如需恢复变量需事先保存
+             */
+            index = savedInstanceState.getInt("index");
+        }
+    }
+    // 方法1：通过savedState保存状态
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        Log.d("APP", "activity onSaveInstanceState")
+        /**
+         * config change 后 重新创建，变量态被清空
+         * 如需恢复变量需事先保存
+         */
+        outState.putInt("index", index)
+    }
 
+    // 方法2：通过NonConfig保存状态
+    @Deprecated("Deprecated in Java")
+    override fun onRetainCustomNonConfigurationInstance(): Any {
+        Log.d("APP", "activity onRetainCustomNonConfigurationInstance")
+        return ActivityNonConfig(index, {})
     }
 }
 
