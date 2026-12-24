@@ -9,6 +9,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import com.example.demo2.databinding.DBinding
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -22,6 +23,9 @@ class MyFragment3 : Fragment() {
     private lateinit var _binding: DBinding
     private var createdAt: String = ""
     private val binding get() = _binding!!
+    // 获取绑定到 Activity 的 ViewModel
+    private val sharedViewModel: MyViewModel by activityViewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         Log.d("fragment", "fragment 3 onCreate")
@@ -56,7 +60,7 @@ class MyFragment3 : Fragment() {
         } else {
             binding.recreatedAtLabel3.text = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
         }
-
+        _binding.recreatedAtLabel4.text = sharedViewModel.createTime
         return view
     }
 

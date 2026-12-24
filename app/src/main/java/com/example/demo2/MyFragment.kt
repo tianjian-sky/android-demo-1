@@ -57,6 +57,11 @@ class MyFragment : Fragment() {
         } else {
             binding.recreatedAtLabel1.text = now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
         }
+        val editText = binding.goodDeedEditText
+        Log.d("editText", editText.isFocusable().toString())
+        Log.d("editText", editText.isFocusableInTouchMode().toString())
+        Log.d("editText", editText.isEnabled().toString())
+        Log.d("editText", editText.isClickable().toString())
 
         return view
     }

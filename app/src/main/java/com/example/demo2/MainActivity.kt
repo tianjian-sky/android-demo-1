@@ -13,12 +13,14 @@ import com.example.demo2.databinding.ABinding
 import com.example.demo2.ui.theme.Demo2Theme
 import com.google.android.material.navigation.NavigationBarView
 import com.google.android.material.bottomnavigation.BottomNavigationView
-
+import androidx.activity.viewModels
 
 //commit {} is a Kotlin extension function provided by Fragment KTX, used to replace the lengthy beginTransaction().commit() call.
 // 使用fragmentManager.commit 扩展方法 需要引入androidx.fragment.app.commit和fragment-ktx依赖.
 // fragment-ktx，已经被合并入androidx.fragment:fragment
 import androidx.fragment.app.commit
+import java.time.LocalDateTime
+import java.time.format.DateTimeFormatter
 
 
 //class MainActivity : ComponentActivity() {
@@ -29,6 +31,12 @@ class ActivityNonConfig(index1: Int, function: () -> Unit) {
 }
 class MainActivity : FragmentActivity() {
     private lateinit var binding: ABinding
+
+    /**
+    * 1.委托：通过 viewModels() 创造并委托给 ViewModel实例
+    * 2. Activity实例化时，成员实例化（见kotlin实例化时机）
+    */
+    private val viewModel: MyViewModel by viewModels()
     private var index: Int = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         var fm = supportFragmentManager
@@ -53,6 +61,11 @@ class MainActivity : FragmentActivity() {
 //        R 是 Android 编译时自动生成的资源索引类，全名是 你的包名.R（比如 com.example.myapp.R）。它不属于任何你手写的类，而是 aapt/aapt2 在构建时根据 res/ 目录自动生成的。
 //        setContentView(R.layout.a) // 引入xml
         binding = ABinding.inflate(getLayoutInflater())
+        // viewmodel初始化
+        val now = LocalDateTime.now()
+        if (viewModel.createTime == "")  { // kotlin类成员初始化时机！！
+            viewModel.createTime = "Store created at:" + now.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+        }
         val view: View? = binding.getRoot()
         setContentView(view)
         val button = binding.button1

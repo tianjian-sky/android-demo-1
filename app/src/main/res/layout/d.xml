@@ -19,6 +19,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="re-created at:" />
+    <TextView
+        android:id="@+id/recreatedAtLabel4"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="" />
     <EditText
         android:id="@+id/good_deed_edit_text"
         android:layout_width="match_parent"
